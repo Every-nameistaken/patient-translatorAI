@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Translator - Medical Jargon Simplified</title>
+    <meta name="description" content="Translate complex medical notes into simple, empathetic language.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FUHSI Patient Translator</h1>
+            <p class="subtitle">Understanding your medical notes, simply and empathetically.</p>
+        </header>
+
+        <main>
+            <form id="translate-form">
+                <div class="input-group">
+                    <label for="medical-text">Medical Notes or Jargon by Fu</label>
+                    <textarea id="medical-text" placeholder="Paste your doctor's notes or medical terms here..." required></textarea>
+                </div>
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">Translate</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <h2>Simplified Explanation</h2>
+                <div id="translation-output"></div>
+            </div>
+            
+            <div id="error-container" class="hidden"></div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
