@@ -3,36 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Translator - Medical Jargon Simplified</title>
-    <meta name="description" content="Translate complex medical notes into simple, empathetic language.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>FUHSI Patient Translator</title>
+    <meta name="description" content="Translate complex medical notes into simple, empathetic language using Gemini.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>FUHSI Patient Translator</h1>
-            <p class="subtitle">Understanding your medical notes, simply and empathetically.</p>
-        </header>
-
-        <main>
-            <form id="translate-form">
-                <div class="input-group">
-                    <label for="medical-text">Medical Notes or Jargon by Fu</label>
-                    <textarea id="medical-text" placeholder="Paste your doctor's notes or medical terms here..." required></textarea>
-                </div>
-                <button type="submit" id="submit-btn">
-                    <span class="btn-text">Translate</span>
-                    <span class="loader hidden"></span>
+<body class="gemini-theme">
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <i class="fas fa-plus"></i>
+                    <span>New Chat</span>
                 </button>
-            </form>
-
-            <div id="result-container" class="hidden">
-                <h2>Simplified Explanation</h2>
-                <div id="translation-output"></div>
             </div>
-            
-            <div id="error-container" class="hidden"></div>
+            <div class="chat-history-list" id="chat-history-list">
+                <!-- Recent chats would go here -->
+                <div class="history-item active">Recent Translation</div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <span>Ayo's Workspace</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- <header class="app-header">
+                <div class="model-selector">
+                    <span>Patient Translator</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </header> -->
+
+            <div class="chat-container" id="chat-container">
+                <div class="welcome-screen" id="welcome-screen">
+                    <h1>Hello, I'm Ayo's Patient Translator</h1>
+                    <p>Paste your medical notes or jargon below, and I'll explain them simply and empathetically.</p>
+                </div>
+                <!-- Chat messages will be appended here -->
+            </div>
+
+            <div class="input-area">
+                <form id="translate-form" class="input-wrapper">
+                    <textarea id="medical-text" placeholder="Enter medical jargon here..." rows="1"></textarea>
+                    <div class="input-actions">
+                        <button type="submit" id="submit-btn" title="Translate">
+                            <i class="fas fa-paper-plane"></i>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </form>
+                <footer class="app-footer">
+                    Ayo's Patient Translator may display inaccurate info, including about people, so double-check its responses.
+                </footer>
+            </div>
         </main>
     </div>
     <script src="{{ url_for('static', filename='app.js') }}"></script>

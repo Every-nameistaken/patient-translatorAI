@@ -2,11 +2,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('translate-form');
     const medicalTextInput = document.getElementById('medical-text');
     const submitBtn = document.getElementById('submit-btn');
-    const btnText = document.querySelector('.btn-text');
     const loader = document.querySelector('.loader');
-    const resultContainer = document.getElementById('result-container');
-    const translationOutput = document.getElementById('translation-output');
-    const errorContainer = document.getElementById('error-container');
+    const chatContainer = document.getElementById('chat-container');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const newChatBtn = document.getElementById('new-chat-btn');
+
+    // Auto-resize textarea
+    medicalTextInput.addEventListener('input', () => {
+        medicalTextInput.style.height = 'auto';
+        medicalTextInput.style.height = (medicalTextInput.scrollHeight) + 'px';
+    });
+
+    const addMessage = (content, role) => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${role}`;
+        
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'message-avatar';
+        avatarDiv.innerHTML = role === 'ai' ? '<i class="fas fa-robot"></i>' : '';
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        contentDiv.textContent = content;
+        
+        if (role === 'ai') {
+            messageDiv.appendChild(avatarDiv);
+        }
+        messageDiv.appendChild(contentDiv);
+        
+        chatContainer.appendChild(messageDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        
+        return contentDiv;
+    };
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -14,12 +42,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = medicalTextInput.value.trim();
         if (!text) return;
 
+        // Hide welcome screen on first message
+        if (welcomeScreen) welcomeScreen.classList.add('hidden');
+
+        // Add User Message
+        addMessage(text, 'user');
+        
+        // Clear input and reset height
+        medicalTextInput.value = '';
+        medicalTextInput.style.height = 'auto';
+
         // UI Loading State
         submitBtn.disabled = true;
-        btnText.classList.add('hidden');
         loader.classList.remove('hidden');
-        resultContainer.classList.add('hidden');
-        errorContainer.classList.add('hidden');
+        document.querySelector('.fa-paper-plane').classList.add('hidden');
+
+        // Add AI Placeholder
+        const aiMessageContent = addMessage('...', 'ai');
 
         try {
             const response = await fetch('/translate', {
@@ -36,21 +75,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(data.error || 'Failed to translate.');
             }
 
-            // Display Result
-            translationOutput.textContent = data.translated_text;
-            resultContainer.classList.remove('hidden');
-
-            // Scroll to result smoothly
-            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            // Update AI Message with result
+            aiMessageContent.textContent = data.translated_text;
 
         } catch (error) {
-            errorContainer.textContent = error.message;
-            errorContainer.classList.remove('hidden');
+            aiMessageContent.textContent = `Error: ${error.message}`;
+            aiMessageContent.style.color = '#ef4444';
         } finally {
             // Restore UI State
             submitBtn.disabled = false;
-            btnText.classList.remove('hidden');
             loader.classList.add('hidden');
+            document.querySelector('.fa-paper-plane').classList.remove('hidden');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    });
+
+    newChatBtn.addEventListener('click', () => {
+        chatContainer.innerHTML = '';
+        chatContainer.appendChild(welcomeScreen);
+        welcomeScreen.classList.remove('hidden');
+    });
+
+    // Submit on Enter (but allow Shift+Enter for new lines)
+    medicalTextInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            form.dispatchEvent(new Event('submit'));
         }
     });
 });
